@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The ambient series have no finite degree bound. The missing degree-zero term is separately set to zero in Lean.",
+      "clause": "integer-series",
+      "conclusion": "The coefficient in the final divisibility judgment is an integer because A belongs to PowerSeries ℤ.",
+      "definitions": "The symbol a(n) denotes the degree-n coefficient of A, represented in Mathlib by PowerSeries.coeff n A.",
+      "dependencies": "Mathlib supplies PowerSeries over ℤ and its coefficient functions. This type agrees with the signed integers in the OEIS list.",
+      "hypotheses": "The summation starts in degree one. The first implication in Lean explicitly demands a zero constant coefficient.",
+      "nonvacuity": "The fixed generating_equation supplies an integer series satisfying the defining equation and both normalizations.",
+      "quantifiers": "The leading binder ranges over every integer formal power series A. The subsequent implications restrict the admissible series.",
+      "scope_and_credit": "Hanna specifies the generating series in OEIS A396793 FORMULA and EXAMPLE. The frozen binder ranges over its normalized solutions.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The premise fixes the coefficient at zero. Natural indices zero and one fall outside the divisibility range.",
+      "clause": "zero-constant",
+      "conclusion": "The zero constant coefficient is a premise of the implication leading to divisibility for n greater than one.",
+      "definitions": "PowerSeries.constantCoeff A is the degree-zero coefficient. Its vanishing makes formal self-substitution well-defined.",
+      "dependencies": "Mathlib substitution with a zero-constant-term inner series represents A(A(x)) as a formal power series.",
+      "hypotheses": "The assumptions sentence states that the constant coefficient is zero, in agreement with the sum starting at degree one.",
+      "nonvacuity": "The constantCoeff proof in generating_equation.2.1 establishes this condition for the same series as the product equation.",
+      "quantifiers": "The zero-constant condition applies to each A introduced by the first universal binder, before the universal index n.",
+      "scope_and_credit": "The sum in FORMULA of Hanna’s OEIS entry starts at degree one. The README makes that normalization explicit.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The degree-one coefficient is one and is indivisible by three, consistent with the strict bound in the conclusion.",
+      "clause": "normalized-linear",
+      "conclusion": "The normalization constrains which series satisfy the premises of the divisibility implication.",
+      "definitions": "The notation a(1) denotes the coefficient of x, represented by PowerSeries.coeff 1 A.",
+      "dependencies": "The numeral 1 specifies a natural degree in the coefficient map and an integer value in its codomain.",
+      "hypotheses": "The EXAMPLE starts with x and the frozen manuscript explicitly requires a(1) to equal one.",
+      "nonvacuity": "The witness has degree-one coefficient one by generating_equation.2.2, together with the equation and zero constant term.",
+      "quantifiers": "Every admissible A has degree-one coefficient exactly one before any natural index n is chosen in the conclusion.",
+      "scope_and_credit": "Hanna’s EXAMPLE fixes the coefficient by its leading x, alongside the degree-one start of the series in FORMULA.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The right side has degree-two coefficient one and degree-three coefficient nine and all other coefficients zero.",
+      "clause": "iterate-product",
+      "conclusion": "The right side is X squared plus nine times X cubed. The equality is a premise of the divisibility implication.",
+      "definitions": "A.subst A represents the second compositional iterate. The left side multiplies A by that iterate and X represents the formal variable.",
+      "dependencies": "The target uses Mathlib substitution and ring multiplication. The proof adapter uses the pinned iterate notation for the same operation.",
+      "hypotheses": "The target requires the product equation of FORMULA (1), with both normalization hypotheses on the same A.",
+      "nonvacuity": "The fixed generating_equation supplies a normalized solution. Iteration at two is self-substitution using iterate and X_subst.",
+      "quantifiers": "The equation applies to each normalized A as an equality of entire formal series before n is quantified.",
+      "scope_and_credit": "Hanna’s NAME and FORMULA (1) give the equation. The two further identities describe the same series and are outside the requested conclusion.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The first required index is two. Indices zero and one are excluded and are governed by the zero and linear normalizations.",
+      "clause": "all-higher-coefficients",
+      "conclusion": "The target asserts that 3 divides a(n), the positive direction of Hanna’s conjecture, with the divisor on the left.",
+      "definitions": "PowerSeries.coeff n A is the integer a(n). Integer divisibility by three expresses its zero congruence modulo three.",
+      "dependencies": "The fixed generating_unique identifies every admissible A with generatingSeries. The fixed hanna_conjecture treats every n > 1.",
+      "hypotheses": "The three premises on A remain in force. The only index premise is 1 < n, as in COMMENTS.",
+      "nonvacuity": "The normalized witness in generating_equation exists, and the index domain includes two and all greater natural numbers.",
+      "quantifiers": "For each admissible A the target quantifies over every natural n satisfying 1 < n, with an unlimited range of indices.",
+      "scope_and_credit": "The full divisibility claim belongs to Paul D. Hanna in A396793 COMMENTS. TrureTuring supplies the later formal proof of that claim.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "2542d8152a4f2952c432526694554da56a95e368de42c4c1a6d3e45486a0632c",
+  "repository": "lean4human/L4H-20261210-121454-E1D4-hanna-oeis-a396793-divisibility-by-three",
+  "reviewer_operation": "site-review-ix0yxtJT-lHkC4kUvuq8xa7yTOcq_E2c5GITjX1d7EM",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "OEIS A396793 COMMENTS line 200 contains the complete requested divisibility assertion for every n greater than one. NAME and FORMULA (1) give the product with the second compositional iterate. OFFSET, the expansion in FORMULA, and the leading x in EXAMPLE fix the normalization. The frozen README gives the same requirements. Lean encodes the premises in a universal implication over integer formal power series. FORMULA (2) and (3), the illustrative coefficients and the example program are supplied data about the same series. A396794 and A396795 have distinct equations and separately posed conjectures.",
+  "source_digest": "646515650e5a0658ac52ba6b53bd2b30db437853aa5995e1d0b5ff9ea6c14dcc",
+  "target_id": "proposition"
+}

@@ -1,0 +1,99 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $A(x)=\\sum_{n\\ge 1} a(n)x^n\\in\\mathbb{Z}[[x]]$ be a formal power series",
+      "id": "integer-series",
+      "lean_fragment": "∀ A : PowerSeries ℤ,",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The constant coefficient of $A$ is zero, so $A(A(x))$ is defined by formal substitution.",
+      "id": "zero-constant",
+      "lean_fragment": "PowerSeries.constantCoeff A = 0 →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "be a formal power series with $a(1)=1$ satisfying",
+      "id": "normalized-linear",
+      "lean_fragment": "PowerSeries.coeff 1 A = 1 →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\nA(x) A(A(x)) = x^2 + 9x^3.\n$$",
+      "id": "iterate-product",
+      "lean_fragment": "A * A.subst A = (PowerSeries.X : PowerSeries ℤ) ^ 2 + 9 * PowerSeries.X ^ 3 →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove that $3\\mid a(n)$ for every natural number $n>1$.",
+      "id": "all-higher-coefficients",
+      "lean_fragment": "∀ n : ℕ, 1 < n → (3 : ℤ) ∣ PowerSeries.coeff n A",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-ba68d4213e02da7b16563c62ec48ff496a06dd7b",
+  "reading": {
+    "en": {
+      "contribution": "The target states the full coefficient claim for every normalized solution. The pinned uniqueness and divisibility theorems together yield the frozen proposition.",
+      "credit": "Paul D. Hanna posed the conjecture in OEIS A396793. The fixed TrureTuring module supplies the proof, with existence and uniqueness of the normalized series.",
+      "motivation": "The functional equation constrains an integer formal power series through multiplication and self-composition. Hanna asks whether it forces divisibility by three above degree one.",
+      "statement": "Let $A(x)=\\sum_{n\\ge 1} a(n)x^n\\in\\mathbb{Z}[[x]]$ be a formal power series with $a(1)=1$ satisfying\n$$\nA(x) A(A(x)) = x^2 + 9x^3.\n$$\nProve that $3\\mid a(n)$ for every natural number $n>1$.",
+      "title": "Hanna’s divisibility-by-3 conjecture for OEIS A396793"
+    },
+    "zh": {
+      "contribution": "目标覆盖每个归一化解及所有大于 1 的下标。固定的 TrureTuring 唯一性和整除声明共同给出冻结命题的证明。",
+      "credit": "Paul D. Hanna 在 OEIS A396793 提出猜想。固定的 TrureTuring 模块证明整除结论，也证明归一化级数的存在性和唯一性。",
+      "motivation": "一条含乘法和自复合的方程约束整个整数形式幂级数。Hanna 询问它是否迫使一次项以上的全部系数被 3 整除。",
+      "statement": "设 $A(x)=\\sum_{n\\ge 1} a(n)x^n\\in\\mathbb{Z}[[x]]$ 是形式幂级数，且 $a(1)=1$，满足\n$$\nA(x) A(A(x)) = x^2 + 9x^3.\n$$\n证明对每个自然数 $n>1$，都有 $3\\mid a(n)$。",
+      "title": "Hanna 的 OEIS A396793 系数被 3 整除猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-121454-E1D4-hanna-oeis-a396793-divisibility-by-three",
+  "review_scope": {
+    "boundary_cases": "The constant coefficient is zero, the linear coefficient is one, and the divisibility conclusion starts at the natural index n = 2.",
+    "correspondence": {
+      "conclusion": "For every natural n greater than one, the integer coefficient of degree n is divisible by three, in the direction asserted in the conjecture.",
+      "correspondence": "PowerSeries ℤ fixes the coefficient domain, subst represents formal self-substitution, and integer divisibility expresses the source zero congruence modulo three.",
+      "definitions": "A is an ordinary formal power series with integer coefficients. Its degree-n coefficient is a(n) and its second iterate is formal self-substitution.",
+      "hypotheses": "The constant coefficient is zero, the coefficient of x is one, and A times its second compositional iterate equals x squared plus nine times x cubed.",
+      "reviewer": "site-review-ix0yxtJT-lHkC4kUvuq8xa7yTOcq_E2c5GITjX1d7EM",
+      "scope": "The review covers the full A396793 claim and its defining data. The two conjectures in CROSSREFS have distinct defining equations and separate records.",
+      "source_statement": "OEIS A396793 COMMENTS asks for divisibility by three for every n greater than one. NAME and FORMULA (1) identify the generating series."
+    },
+    "dependencies": "The target imports Mathlib. The solution imports the pinned TrureTuring module and uses iterate with X_subst, generating_unique, and hanna_conjecture.",
+    "domains": "A ranges over PowerSeries ℤ and n over ℕ. The outer implications restrict A to the normalized solutions of the source equation.",
+    "nonvacuity": "The fixed generating_equation exhibits a series satisfying all three premises. The conclusion applies at n = 2 and every greater natural index.",
+    "preparer": "site-publication-ba68d4213e02da7b16563c62ec48ff496a06dd7b",
+    "reviewer": "site-review-ix0yxtJT-lHkC4kUvuq8xa7yTOcq_E2c5GITjX1d7EM",
+    "source_sha256": "646515650e5a0658ac52ba6b53bd2b30db437853aa5995e1d0b5ff9ea6c14dcc",
+    "target_digest": "361bbe2da5d55049b00c838cc6e2b1b9594b3ec74c0e13f0e0507ad93c7d5f18"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Paul D. Hanna"
+    ],
+    "locator": "OEIS A396793, COMMENTS, “Conjecture: a(n) == 0 (mod 3) for n > 1.” See NAME and FORMULA (1) for the defining equation, OFFSET and EXAMPLE for the normalization, and AUTHOR for the entry date. Fixed HTML lines 131, 184, 200, 241–243, 260–263 and 367.",
+    "path": "README.md",
+    "prior_credit": "Paul D. Hanna posed the conjecture in OEIS A396793. TrureTuring proves the complete divisibility claim in hanna_conjecture and identifies the series by generating_equation and generating_unique.",
+    "revision": "ba68d4213e02da7b16563c62ec48ff496a06dd7b",
+    "sha256": "646515650e5a0658ac52ba6b53bd2b30db437853aa5995e1d0b5ff9ea6c14dcc"
+  },
+  "source_digest": "646515650e5a0658ac52ba6b53bd2b30db437853aa5995e1d0b5ff9ea6c14dcc",
+  "sources": {
+    "README.md": {
+      "sha256": "646515650e5a0658ac52ba6b53bd2b30db437853aa5995e1d0b5ff9ea6c14dcc"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  ∀ A : PowerSeries ℤ,\n    PowerSeries.constantCoeff A = 0 →\n    PowerSeries.coeff 1 A = 1 →\n    A * A.subst A = (PowerSeries.X : PowerSeries ℤ) ^ 2 + 9 * PowerSeries.X ^ 3 →\n    ∀ n : ℕ, 1 < n → (3 : ℤ) ∣ PowerSeries.coeff n A\n",
+    "state": "preparing",
+    "target_digest": "361bbe2da5d55049b00c838cc6e2b1b9594b3ec74c0e13f0e0507ad93c7d5f18"
+  },
+  "target_id": "proposition"
+}
