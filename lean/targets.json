@@ -24,6 +24,30 @@
           "value": "一条含复合的生成函数方程迫使一次项以上的所有系数模 $3$ 为零。"
         }
       },
+      "review": {
+        "boundary_cases": "The constant coefficient is zero, the linear coefficient is one, and the divisibility conclusion starts at the natural index n = 2.",
+        "correspondence": {
+          "conclusion": "For every natural n greater than one, the integer coefficient of degree n is divisible by three, in the direction asserted in the conjecture.",
+          "correspondence": "PowerSeries ℤ fixes the coefficient domain, subst represents formal self-substitution, and integer divisibility expresses the source zero congruence modulo three.",
+          "definitions": "A is an ordinary formal power series with integer coefficients. Its degree-n coefficient is a(n) and its second iterate is formal self-substitution.",
+          "hypotheses": "The constant coefficient is zero, the coefficient of x is one, and A times its second compositional iterate equals x squared plus nine times x cubed.",
+          "reviewer": "site-review-ix0yxtJT-lHkC4kUvuq8xa7yTOcq_E2c5GITjX1d7EM",
+          "scope": "The review covers the full A396793 claim and its defining data. The two conjectures in CROSSREFS have distinct defining equations and separate records.",
+          "source_statement": "OEIS A396793 COMMENTS asks for divisibility by three for every n greater than one. NAME and FORMULA (1) identify the generating series."
+        },
+        "dependencies": "The target imports Mathlib. The solution imports the pinned TrureTuring module and uses iterate with X_subst, generating_unique, and hanna_conjecture.",
+        "domains": "A ranges over PowerSeries ℤ and n over ℕ. The outer implications restrict A to the normalized solutions of the source equation.",
+        "evidence": {
+          "audit_sha256": "0fe81fcb1ac7296dbab26b83e9d07b5fbc472a597be0bcf5020a4a72949264d7",
+          "owner_pull_request": 1,
+          "proposal_sha256": "2542d8152a4f2952c432526694554da56a95e368de42c4c1a6d3e45486a0632c"
+        },
+        "nonvacuity": "The fixed generating_equation exhibits a series satisfying all three premises. The conclusion applies at n = 2 and every greater natural index.",
+        "preparer": "site-publication-ba68d4213e02da7b16563c62ec48ff496a06dd7b",
+        "reviewer": "site-review-ix0yxtJT-lHkC4kUvuq8xa7yTOcq_E2c5GITjX1d7EM",
+        "source_sha256": "646515650e5a0658ac52ba6b53bd2b30db437853aa5995e1d0b5ff9ea6c14dcc",
+        "target_digest": "361bbe2da5d55049b00c838cc6e2b1b9594b3ec74c0e13f0e0507ad93c7d5f18"
+      },
       "source": {
         "authors": [
           "Paul D. Hanna"
@@ -34,7 +58,7 @@
         "revision": "ba68d4213e02da7b16563c62ec48ff496a06dd7b",
         "sha256": "646515650e5a0658ac52ba6b53bd2b30db437853aa5995e1d0b5ff9ea6c14dcc"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "361bbe2da5d55049b00c838cc6e2b1b9594b3ec74c0e13f0e0507ad93c7d5f18"
     }
   }
