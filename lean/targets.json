@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-121454-E1D4-hanna-oeis-a396793-divisibility-by-three",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $A(x)=\\sum_{n\\ge 1} a(n)x^n\\in\\mathbb{Z}[[x]]$ be a formal power series with $a(1)=1$ satisfying\n$$\nA(x) A(A(x)) = x^2 + 9x^3.\n$$\nProve that $3\\mid a(n)$ for every natural number $n>1$.",
+          "title": "Hanna’s divisibility-by-3 conjecture for OEIS A396793",
+          "value": "A single equation involving composition forces every coefficient above degree one to vanish modulo $3$."
+        },
+        "zh": {
+          "statement": "设 $A(x)=\\sum_{n\\ge 1} a(n)x^n\\in\\mathbb{Z}[[x]]$ 是形式幂级数，且 $a(1)=1$，满足\n$$\nA(x) A(A(x)) = x^2 + 9x^3.\n$$\n证明对每个自然数 $n>1$，都有 $3\\mid a(n)$。",
+          "title": "Hanna 的 OEIS A396793 系数被 3 整除猜想",
+          "value": "一条含复合的生成函数方程迫使一次项以上的所有系数模 $3$ 为零。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Paul D. Hanna"
+        ],
+        "locator": "OEIS A396793, COMMENTS, “Conjecture: a(n) == 0 (mod 3) for n > 1.” See NAME and FORMULA (1) for the defining equation, OFFSET and EXAMPLE for the normalization, and AUTHOR for the entry date. Fixed HTML lines 131, 184, 200, 241–243, 260–263 and 367.",
+        "path": "README.md",
+        "prior_credit": "Paul D. Hanna posed the conjecture in OEIS A396793. TrureTuring proves the complete divisibility claim in hanna_conjecture and identifies the series by generating_equation and generating_unique.",
+        "revision": "ba68d4213e02da7b16563c62ec48ff496a06dd7b",
+        "sha256": "646515650e5a0658ac52ba6b53bd2b30db437853aa5995e1d0b5ff9ea6c14dcc"
+      },
+      "state": "preparing",
+      "target_digest": "361bbe2da5d55049b00c838cc6e2b1b9594b3ec74c0e13f0e0507ad93c7d5f18"
+    }
+  }
 }
