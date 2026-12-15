@@ -8,7 +8,10 @@ open D5.S1.Recurrence.Invariants.CompositionalIterateCongruence (iterate)
 theorem wishpool_solution : wishpool_target_prop := by
   intro A hZero hOne hEquation n hn
   have hIterate : A * iterate A 2 = (X : PowerSeries ℤ) ^ 2 + 9 * X ^ 3 := by
-    simpa only [iterate, X_subst] using hEquation
+    have hSubst : HasSubst A := .of_constantCoeff_zero hZero
+    change A * (((X : PowerSeries ℤ).subst A).subst A) = _
+    rw [subst_X hSubst]
+    exact hEquation
   have hSeries : A = D5.S1.Recurrence.Residue.IterateProductNineModThree.generatingSeries :=
     D5.S1.Recurrence.Residue.IterateProductNineModThree.generating_unique A hIterate hZero hOne
   rw [hSeries]
